@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Interactive Image Map</title>
+
+  <!-- Leaflet CSS via jsDelivr CDN -->
+<link rel="stylesheet" href="leaflet.css" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    #map {
+      width: 100vw;
+      height: 100vh;
+      background: #1a1a1a;
+    }
+
+    /* Floating Filter Panel */
+    .filter-panel {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 1000; /* Keeps panel above Leaflet map layers */
+      background: rgba(24, 26, 31, 0.92);
+      color: #f1f2f6;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(6px);
+      min-width: 215px;
+    }
+    .filter-panel h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a4b0be;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      font-size: 14px;
+      user-select: none;
+    }
+	.filter-icon {
+	  width: 20px;
+	  height: 20px;
+	  object-fit: contain;
+	  flex-shrink: 0;
+	}
+
+    .filter-item:last-child { margin-bottom: 0; }
+    .filter-item input[type="checkbox"] {
+      accent-color: #3742fa;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .color-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1.5px solid #ffffff;
+    }
+
+    /* Custom HTML/CSS Marker */
+    .custom-pin {
+      width: 26px;
+      height: 26px;
+      border: 3px solid #ffffff;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .custom-pin:hover {
+      transform: rotate(-45deg) scale(1.18);
+    }
+	
+	:root {
+	--zoom-scale: 1;
+	}
+	
+	.custom-marker-img {
+	  width: 100%;
+	  height: 100%;
+	  display: block;
+	  cursor: pointer;
+	  transform: scale(var(--zoom-scale));
+	  transform-origin: center center;
+	  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+	  transition: transform 0.16s ease, filter 0.16s ease;
+	}
+
+	.custom-marker-img:hover,
+	.custom-marker-img.warp-highlight {
+	  transform: scale(calc(var(--zoom-scale) * 1.22));
+	  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.75));
+	}
+
+	.custom-marker-img.type-warp.warp-highlight {
+	  filter: drop-shadow(0 0 10px rgba(217, 128, 250, 0.95));
+	}
+
+    /* Category Colors (shared between pins and legend dots) 
+    .type-boss-room         { background: #ff4757; }
+    .type-mail-chute        { background: #ffa502; }
+    .type-medical-dispenser { background: #2ed573; }
+    .type-npc               { background: #1e90ff; } */
+
+    /* Popup Styling */
+    .leaflet-popup-content h3 { margin-bottom: 4px; font-size: 15px; }
+    .leaflet-popup-content .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #57606f;
+      margin-bottom: 6px;
+    }
+    .leaflet-popup-content p { font-size: 13px; line-height: 1.4; color: #2f3542; }
+	/*
+	.type-warp { background: #a55eea; } */
+	
+	/* Minimum Marker Scale Slider Section */
+	.scale-control {
+	  margin-top: 14px;
+	  padding-top: 12px;
+	  border-top: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.scale-header {
+	  display: flex;
+	  justify-content: space-between;
+	  align-items: center;
+	  font-size: 12px;
+	  color: #a4b0be;
+	  margin-bottom: 6px;
+	}
+
+	.scale-header span:last-child {
+	  color: #f1f2f6;
+	  font-weight: 600;
+	  font-variant-numeric: tabular-nums;
+	}
+
+	.scale-control input[type="range"] {
+	  width: 100%;
+	  accent-color: #3742fa;
+	  cursor: pointer;
+	}
+  </style>
+</head>
+<body>
+
+  <!-- Floating Filter Panel -->
+  <aside class="filter-panel" id="filter-panel">
+  <h2>Map Markers</h2>
+  </aside>
+
+  <div id="map"></div>
+
+  <!-- Leaflet JS via jsDelivr CDN -->
+  <script src="leaflet.js"></script>
+
+  <script>
+    // Set your image's exact pixel dimensions
+    const imgWidth = 7100;
+    const imgHeight = 4700;
+	
+	// Default minimum scale floor (0.25 = 25% of native image size)
+	let minMarkerScale = 0.25;
+	
+	// Set the zoom out height limit
+	const minHeightPx = 200;
+	const calculatedMinZoom = Math.log2(minHeightPx / imgHeight);
+
+    // Initialize map with a flat pixel coordinate system
+    const map = L.map('map', {
+      crs: L.CRS.Simple,
+      minZoom: calculatedMinZoom,
+      maxZoom: 2,
+	  zoomSnap: 0,
+	  ZoomDelta: 0.5
+    });
+
+    const bounds = [[0, 0], [imgHeight, imgWidth]];
+    L.imageOverlay('map.png', bounds).addTo(map);
+    map.fitBounds(bounds);
+	
+	function updateMarkerZoomScale() {
+	  // Math.pow(2, zoom) matches L.CRS.Simple's exact image scale ratio.
+	  // Capped at 1 so markers stay at native size when zoomed in (zoom >= 0).
+	  const scale = Math.min(1, Math.pow(2, map.getZoom()));
+	  document.documentElement.style.setProperty('--zoom-scale', scale.toFixed(4));
+	}
+
+	map.on('zoom', updateMarkerZoomScale);
+	updateMarkerZoomScale(); // Set initial scale right after map.fitBounds(bounds)
+
+    // Pre-defined marker categories and their display labels
+    const markerCategories = {
+	  'boss-room': {
+		label: 'Boss Room',
+		defaultImage: 'ico_boss.png',
+		defaultChecked: true,
+		layer: L.layerGroup().addTo(map)
+	  },
+	  'rail-station': {
+		label: 'Rail Station',
+		defaultImage: 'ico_station.png',
+		defaultChecked: true,
+		layer: L.layerGroup().addTo(map)
+	  },
+	  'mail-chute': {
+		label: 'Mail Chute',
+		defaultImage: 'ico_mail.png',
+		defaultChecked: true,
+		layer: L.layerGroup().addTo(map)
+	  },
+	  'medical-dispenser': {
+		label: 'Medical Dispenser',
+		defaultImage: 'ico_medical.png',
+		defaultChecked: true,
+		layer: L.layerGroup().addTo(map)
+	  },
+	  'npc': {
+		label: 'NPC',
+		defaultImage: 'ico_npc.png',
+		defaultChecked: true,
+		layer: L.layerGroup().addTo(map)
+	  },
+	  'warp': {
+		label: 'Warp',
+		defaultImage: 'ico_portal.png',
+		defaultChecked: false,
+		layer: L.layerGroup()
+	  }
+	};
+
+    // Create a custom colored pin and assign it to its category layer
+    function addCustomMarker(item) {
+      const category = markerCategories[item.type];
+      if (!category) {
+        console.warn(`Unknown marker type "${item.type}" for "${item.name}"`);
+        return;
+      }
+
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="custom-pin type-${item.type}"></div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 28],
+        popupAnchor: [0, -26]
+      });
+
+      L.marker([item.y, item.x], { icon })
+        .bindPopup(`
+          <span class="badge">${category.label}</span>
+          <h3>${item.name}</h3>
+          <p>${item.description}</p>
+        `)
+        .addTo(category.layer);
+    }
+
+    // Load markers from external JSON file
+    fetch('markers.json')
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+        return response.json();
+      })
+      .then((markers) => {
+        markers.forEach(addCustomMarker);
+      })
+      .catch((err) => {
+        console.error('Failed to load markers.json:', err);
+      });
+
+	// Init the filter panel.
+    const filterPanel = document.getElementById('filter-panel');
+
+	Object.entries(markerCategories).forEach(([typeKey, category]) => {
+	  // Only add the layer to the map initially if defaultChecked is true
+	  const isChecked = category.defaultChecked !== false;
+	  if (isChecked) {
+		category.layer.addTo(map);
+	  }
+
+	  const label = document.createElement('label');
+	  label.className = 'filter-item';
+	  label.innerHTML = `
+		<input type="checkbox" value="${typeKey}" ${isChecked ? 'checked' : ''} />
+		<img src="${category.defaultImage}" alt="${category.label}" class="filter-icon" />
+		<span>${category.label}</span>
+	  `;
+
+	  label.querySelector('input').addEventListener('change', (e) => {
+		if (e.target.checked) {
+		  map.addLayer(category.layer);
+		} else {
+		  map.removeLayer(category.layer);
+		}
+	  });
+
+	  filterPanel.appendChild(label);
+	});
+
+	// Append the minimum size slider to the bottom of the filter panel
+	const scaleControl = document.createElement('div');
+	scaleControl.className = 'scale-control';
+	scaleControl.innerHTML = `
+	  <div class="scale-header">
+	  <div class="scale-header">
+		<span>Min Icon Size</span>
+		<span id="min-scale-value">25%</span>
+	  </div>
+	  <input
+		type="range"
+		id="min-scale-slider"
+		min="5"
+		max="100"
+		step="5"
+		value="25"
+	  />
+	`;
+	filterPanel.appendChild(scaleControl);
+
+	// Updated zoom scale calculation respecting the user's minimum floor
+	function updateMarkerZoomScale() {
+	  const naturalZoomScale = Math.min(1, Math.pow(2, map.getZoom()));
+	  const clampedScale = Math.max(minMarkerScale, naturalZoomScale);
+	  document.documentElement.style.setProperty('--zoom-scale', clampedScale.toFixed(4));
+	}
+
+	// Listen for real-time slider adjustments
+	const minScaleSlider = document.getElementById('min-scale-slider');
+	const minScaleValue = document.getElementById('min-scale-value');
+
+	minScaleSlider.addEventListener('input', (e) => {
+	  const percent = Number(e.target.value);
+	  minMarkerScale = percent / 100;
+	  minScaleValue.textContent = `${percent}%`;
+	  updateMarkerZoomScale();
+	});
+
+    // Dev helper: Click anywhere on the map to log [x, y] pixel coordinates
+    map.on('click', (e) => {
+      const x = Math.round(e.latlng.lng);
+      const y = Math.round(e.latlng.lat);
+      console.log(`Clicked coordinates -> X: ${x}, Y: ${y}`);
+    });
+
+	// 2. Helper to build the pin icon
+	function createPinIcon(type) {
+	  return L.divIcon({
+		className: '',
+		html: `<div class="custom-pin type-${type}"></div>`,
+		iconSize: [28, 28],
+		iconAnchor: [14, 28],
+		popupAnchor: [0, -26]
+	  });
+	}
+
+	// 3. Updated marker builder supporting both single pins and connected warp pairs
+	function addCustomMarker(item) {
+	  const category = markerCategories[item.type];
+	  if (!category) {
+		console.warn(`Unknown marker type "${item.type}" for "${item.name}"`);
+		return;
+	  }
+
+	  // Handle two-pin connected warp points
+	  if (item.type === 'warp') {
+		const pointA = [item.from.y, item.from.x];
+		const pointB = [item.to.y, item.to.x];
+		const icon = createPinIcon('warp');
+
+		const popupHtml = `
+		  <span class="badge">${category.label}</span>
+		  <h3>${item.name}</h3>
+		  <p>${item.description}</p>
+		`;
+
+		// Add both endpoint pins to the warp layer
+		L.marker(pointA, { icon })
+		  .bindPopup(`${popupHtml}<p><strong>Endpoint:</strong> ${item.from.label || 'Point A'}</p>`)
+		  .addTo(category.layer);
+
+		L.marker(pointB, { icon })
+		  .bindPopup(`${popupHtml}<p><strong>Endpoint:</strong> ${item.to.label || 'Point B'}</p>`)
+		  .addTo(category.layer);
+
+		// Draw a dashed connecting line between the two pins on the same layer
+		L.polyline([pointA, pointB], {
+		  color: '#5dfe1f',
+		  weight: 3,
+		  opacity: 0.85,
+		  dashArray: '8, 8'
+		})
+		  .bindPopup(popupHtml)
+		  .addTo(category.layer);
+
+		return;
+	  }
+
+	  // Standard single-pin markers
+	  L.marker([item.y, item.x], { icon: createPinIcon(item.type) })
+		.bindPopup(`
+		  <span class="badge">${category.label}</span>
+		  <h3>${item.name}</h3>
+		  <p>${item.description}</p>
+		`)
+		.addTo(category.layer);
+	}
+	// 2. Build an L.divIcon using the custom override image if provided, or the category default
+	function createMarkerIcon(item, category) {
+	  const customPath = typeof item.image === 'string' ? item.image.trim() : '';
+	  const imgSrc = customPath !== '' ? customPath : category.defaultImage;
+
+	  return L.divIcon({
+		className: '',
+		html: `<img src="${imgSrc}" alt="${item.name}" class="custom-marker-img type-${item.type}" />`,
+		iconSize: [80, 60],
+		iconAnchor: [40, 30],   // Centers the icon on the coordinate (use [18, 36] for bottom-center pin tips)
+		popupAnchor: [0, -18]
+	  });
+	}
+
+		// 3. Updated marker builder
+		function addCustomMarker(item) {
+		  const category = markerCategories[item.type];
+		  if (!category) {
+			console.warn(`Unknown marker type "${item.type}" for "${item.name}"`);
+			return;
+		  }
+
+		  // Handle two-pin connected warp points
+		  if (item.type === 'warp') {
+			const pointA = [item.from.y, item.from.x];
+			const pointB = [item.to.y, item.to.x];
+
+			const popupHtml = `
+			  <span class="badge">${category.label}</span>
+			  <h3>${item.name}</h3>
+			  <p>${item.description}</p>
+			`;
+
+			const markerA = L.marker(pointA, { icon: createMarkerIcon(item, category) })
+			  .bindPopup(`${popupHtml}<p><strong>Endpoint:</strong> ${item.from.label || 'Point A'}</p>`)
+			  .addTo(category.layer);
+
+			const markerB = L.marker(pointB, { icon: createMarkerIcon(item, category) })
+			  .bindPopup(`${popupHtml}<p><strong>Endpoint:</strong> ${item.to.label || 'Point B'}</p>`)
+			  .addTo(category.layer);
+
+			const defaultLineStyle = {
+			  color: '#57983b',
+			  weight: 3,
+			  opacity: 0.75,
+			  dashArray: '8, 8'
+			};
+
+			const highlightLineStyle = {
+			  color: '#5dfe1f',
+			  weight: 5,
+			  opacity: 1,
+			  dashArray: null
+			};
+
+			const line = L.polyline([pointA, pointB], defaultLineStyle)
+			  .bindPopup(popupHtml)
+			  .addTo(category.layer);
+
+			const setHighlight = (isActive) => {
+			  line.setStyle(isActive ? highlightLineStyle : defaultLineStyle);
+			  if (isActive) line.bringToFront();
+
+			  [markerA, markerB].forEach((marker) => {
+				const imgEl = marker.getElement()?.querySelector('.custom-marker-img');
+				if (imgEl) {
+				  imgEl.classList.toggle('warp-highlight', isActive);
+				}
+				marker.setZIndexOffset(isActive ? 1000 : 0);
+			  });
+			};
+
+			[markerA, markerB, line].forEach((layerItem) => {
+			  layerItem.on('mouseover', () => setHighlight(true));
+			  layerItem.on('mouseout', () => setHighlight(false));
+			});
+
+			return;
+		  }
+
+		  // Standard single-image markers
+		  L.marker([item.y, item.x], { icon: createMarkerIcon(item, category) })
+			.bindPopup(`
+			  <span class="badge">${category.label}</span>
+			  <h3>${item.name}</h3>
+			  <p>${item.description}</p>
+			`)
+			.addTo(category.layer);
+		}
+  </script>
+</body>
+</html>

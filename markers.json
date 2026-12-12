@@ -1,0 +1,45 @@
+[
+  {
+    "name": "Hab A Rail 1",
+    "type": "rail-station",
+    "x": 4142,
+    "y": 2567,
+    "description": "The starter rail station.",
+	"image": "img_habrail1.png"
+  },	
+  {
+    "name": "The Iron Warden",
+    "type": "boss-room",
+    "x": 1200,
+    "y": 1800,
+    "description": "Heavy armored boss. Bring fire or shock damage."
+  },
+  {
+    "name": "Sector 4 Pneumatic Chute",
+    "type": "mail-chute",
+    "x": 1650,
+    "y": 1420,
+    "description": "Send excess loot directly to your central storage."
+  },
+  {
+    "name": "Med-Bay Station B",
+    "type": "medical-dispenser",
+    "x": 2100,
+    "y": 1950,
+    "description": "Restores full health and clears radiation status."
+  },
+  {
+    "name": "Archivist Vane",
+    "type": "npc",
+    "x": 2850,
+    "y": 950,
+    "description": "Trades rare blueprints for encrypted data pads."
+  },
+  {
+    "name": "Reactor Core Teleporter",
+    "type": "warp",
+    "from": { "x": 950, "y": 2400, "label": "Entrance Pad A" },
+    "to": { "x": 3150, "y": 1100, "label": "Exit Pad B" },
+    "description": "Two-way warp link between the West Wing and Upper Atrium."
+  }
+]
