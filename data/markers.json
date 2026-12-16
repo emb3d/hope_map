@@ -5,7 +5,7 @@
     "x": 4142,
     "y": 2567,
     "description": "The starter rail station.",
-	"image": "img_habrail1.png"
+	"image": "assets/icons/img_habrail1.png"
   },	
   {
     "name": "The Iron Warden",
