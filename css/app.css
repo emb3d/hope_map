@@ -35,7 +35,7 @@
 .pixelated { image-rendering: smooth; }
 
 .leaflet-container a {
-  color: #ededed;
+  color: #333;
 }
 
 /* Floating Filter Panel */
