@@ -379,12 +379,5 @@
     "y": -64.8828,
     "description": "Questgiver NPC. Chummy with Mother Nature.",
     "image": "assets/icons/npc_doc.png"
-  },
-  {
-    "name": "Reactor Core Teleporter",
-    "type": "warp",
-    "from": { "x": 950, "y": 2400, "label": "Entrance Pad A" },
-    "to": { "x": 3150, "y": 1100, "label": "Exit Pad B" },
-    "description": "Two-way warp link between the West Wing and Upper Atrium."
   }
 ]
