@@ -1,14 +1,41 @@
+.silkscreen-regular {
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.silkscreen-bold {
+  font-family: "Silkscreen", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.geist-pixel-<uniquifier> {
+  font-family: "Geist Pixel", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    "ELSH" 0;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: "Geist Pixel", system-ui, -apple-system, sans-serif;
 }
 
 #map {
   width: 100vw;
   height: 100vh;
-  background: #1a1a1a;
+  background: #000;
+}
+/* Simple class to reference for the pixelated render mode */
+.pixelated { image-rendering: smooth; }
+
+.leaflet-container a {
+  color: #ededed;
 }
 
 /* Floating Filter Panel */
@@ -28,10 +55,11 @@
 }
 
 .filter-panel h2 {
-  font-size: 13px;
+  font-family: "Silkscreen";
+  font-size: 16px;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #a4b0be;
+  letter-spacing: 0.02em;
+  color: #dbdbdb;
   margin-bottom: 12px;
   padding-bottom: 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
@@ -65,6 +93,36 @@
   cursor: pointer;
 }
 
+.bulk-filter-control {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bulk-filter-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #a4b0be;
+  cursor: pointer;
+  user-select: none;
+}
+
+.bulk-filter-item:hover {
+  color: #f1f2f6;
+}
+
+.bulk-filter-item input[type="checkbox"] {
+  accent-color: #3742fa;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
 :root {
   --zoom-scale: 1;
 }
@@ -92,16 +150,25 @@
 }
 
 /* Popup Styling */
+.leaflet-popup-content-wrapper, .leaflet-popup-tip {
+  background: #16181d;
+  border: 1px solid #323438;
+  box-shadow: 0 3px 14px rgb(99 99 99 / 40%);
+}
+
 .leaflet-popup-content h3 {
+  color: #dbdbdb;
   margin-bottom: 4px;
-  font-size: 15px;
+  font-family: 'Silkscreen';
+  font-size: 16px;
+  letter-spacing: -0.05em;
 }
 
 .leaflet-popup-content .badge {
   display: inline-block;
   font-size: 11px;
   font-weight: 600;
-  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: #57606f;
   margin-bottom: 6px;
 }
@@ -109,12 +176,23 @@
 .leaflet-popup-content p {
   font-size: 13px;
   line-height: 1.4;
-  color: #2f3542;
+  color: #777;
+}
+
+.leaflet-popup-content .popup-preview-img {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 6px;
+  border-bottom: 1px solid #323438;
+  margin: 6px 0 8px 0;
 }
 
 /* Minimum Marker Scale Slider Section */
-.scale-control {
-  margin-top: 14px;
+.scale-control, .overlay-control {
+  margin-top: 0px;
   padding-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -134,8 +212,130 @@
   font-variant-numeric: tabular-nums;
 }
 
-.scale-control input[type="range"] {
+.scale-control input[type="range"], .overlay-control input[type="range"] {
   width: 100%;
-  accent-color: #3742fa;
+  accent-color: #cbcbcb;
   cursor: pointer;
+}
+
+.leaflet-control-minimap {
+  background: #1a1a1a !important;
+  border: 2px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Wrapper holds both the floating button and the minimap in the bottom-left corner */
+.minimap-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 10px 10px;
+  pointer-events: none;
+}
+
+.minimap-wrapper > * {
+  pointer-events: auto;
+}
+
+/* Remove Leaflet's default corner margin since .minimap-wrapper handles spacing */
+.minimap-wrapper .leaflet-control-minimap {
+  box-sizing: content-box !important;
+  margin: 0 !important;
+  background: #1a1a1a !important;
+  border: 2px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Style the floating collapse button sitting just above the minimap */
+.minimap-wrapper .leaflet-control-minimap-toggle-display {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 24px !important;
+  height: 24px !important;
+  background-color: #e1e1e1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Hide the empty collapsed box when minimized, leaving only the floating button */
+.minimap-wrapper:has(.leaflet-control-minimap-toggle-display.minimized) .leaflet-control-minimap {
+  display: none !important;
+}
+
+/* Bottom-Right About Info Panel */
+.about-panel {
+  background: rgba(24, 26, 31, 0.92);
+  color: #f1f2f6;
+  padding: 12px 14px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  max-width: 260px;
+  margin-bottom: 6px !important; /* Keeps a clean gap above the Leaflet attribution badge */
+}
+
+.about-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-header h2 {
+  font-family: "Silkscreen", sans-serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #dbdbdb;
+  margin: 0;
+}
+
+.about-toggle-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #a4b0be;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.about-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #f1f2f6;
+}
+
+.about-text {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #a4b0be;
+  margin: 0;
+}
+
+/* Collapsed State */
+.about-panel.collapsed {
+  padding: 6px 8px;
+}
+
+.about-panel.collapsed .about-header {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.about-panel.collapsed h2,
+.about-panel.collapsed .about-text {
+  display: none;
 }

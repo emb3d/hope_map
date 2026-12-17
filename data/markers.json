@@ -2,38 +2,383 @@
   {
     "name": "Hab A Rail 1",
     "type": "rail-station",
-    "x": 4142,
-    "y": 2567,
+    "x": 74.2188,
+    "y": -25.0469,
     "description": "The starter rail station.",
 	"image": "assets/icons/img_habrail1.png"
-  },	
-  {
-    "name": "The Iron Warden",
-    "type": "boss-room",
-    "x": 1200,
-    "y": 1800,
-    "description": "Heavy armored boss. Bring fire or shock damage."
   },
   {
-    "name": "Sector 4 Pneumatic Chute",
+    "name": "Hab A Rail 2",
+    "type": "rail-station",
+    "x": 20.3516,
+    "y": -32.3047,
+    "description": "Contains the Replikade, and the NPC Hermes.",
+	"image": "assets/icons/img_habrail2.png"
+  },
+  {
+    "name": "Entertainment District Rail",
+    "type": "rail-station",
+    "x": 63.4922,
+    "y": -49.6328,
+    "description": "Contains the Gym, AutoRena, Wall Ball, Shasta's Gauntlet, and the NPC Shasta. East exit leads to the grassy area.",
+	"image": "assets/icons/img_entrail.png"
+  },
+  {
+    "name": "Bunker Rail",
+    "type": "rail-station",
+    "x": 57.8594,
+    "y": -97.3359,
+    "description": "Bunker beneath the Mil-Sec area.",
+	"image": "assets/icons/img_bunkerrail.png"
+  },
+  {
+    "name": "Mil-Sec Rail",
+    "type": "rail-station",
+    "x": 39.3672,
+    "y": -68.9922,
+    "description": "Mil-Sec area. Barracks and training areas to the west side, and the elevator down to Project Ark on the east side. The NPC Myst is to the east.",
+	"image": "assets/icons/img_milrail.png"
+  },
+  {
+    "name": "Temple Rail",
+    "type": "rail-station",
+    "x": 128.9219,
+    "y": -25.3281,
+    "description": "Temple area. Has a warp to the Mil-Sec east Fabrickatory floor to the east. The west area has the boss, a drop down to the flesh cave, and a direct connection to the cave hub which leads to the Prison and New Caydia.",
+	"image": "assets/icons/img_templerail.png"
+  },
+  {
+    "name": "Waste Rail",
+    "type": "rail-station",
+    "x": 122.5313,
+    "y": -43.1172,
+    "description": "Waste Rail, also called the Reclamatory in many places.",
+	"image": "assets/icons/img_wasterail.png"
+  },
+  {
+    "name": "Hab 01 Rail",
+    "type": "rail-station",
+    "x": 143.1953,
+    "y": -89.8047,
+    "description": "Hab 01 rail. Area with the final boss, with connections to the Bunker, Shasta's Bathroom, and Entertainment District.",
+	"image": "assets/icons/img_hab01rail.png"
+  },
+  {
+    "name": "BCS Area Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_bcs_popup.png",
+    "x": 60.8047,
+    "y": -18.9375,
+    "description": "Don't bully him. He's already having a tough time, he's in prison!"
+  },
+  {
+    "name": "Aquatek Area Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_aqua_popup.png",
+    "x": 41.9219,
+    "y": -15.7696,
+    "description": "Slime lady boss."
+  },
+  {
+    "name": "Hospitek Area Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_med_popup.png",
+    "x": 87.6328,
+    "y": -18.6875,
+    "description": "Time for your physical!"
+  },
+  {
+    "name": "Waste Area Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_waste_popup.png",
+    "x": 129.0234,
+    "y": -53.0391,
+    "description": "Shai-Hulud, but for garbage instead of spice."
+  },
+  {
+    "name": "Temple Area Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_temple_popup.png",
+    "x": 115.3125,
+    "y": -18.7109,
+    "description": "We always knew Goop was just a cult."
+  },
+  {
+    "name": "Flesh Cave Area Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_slime_popup.png",
+    "x": 120.6875,
+    "y": -81.6016,
+    "description": "Giant slime ball with minions that drain your stamina."
+  },
+  {
+    "name": "Hab 01 Area Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_hab_popup.png",
+    "x": 171.0313,
+    "y": -111.0391,
+    "description": "The final boss. You, but evil."
+  },
+  {
+    "name": "Project Ark Area Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_lab_popup.png",
+    "x": 41.3125,
+    "y": -84.6719,
+    "description": "Technically you're murdering a single mother who works hard to protect her kids?"
+  },
+  {
+    "name": "Mil-Sec Area Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_mil_popup.png",
+    "x": 34.3314,
+    "y": -72.223,
+    "description": "TAAAAAANK!"
+  },
+  {
+    "name": "Entertainment District Area Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_ent_popup.png",
+    "x": 49.5547,
+    "y": -49.7266,
+    "description": "Rock' em Sock 'em Robots."
+  },
+  {
+    "name": "Mushroom Cave Area Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_shroom_popup.png",
+    "x": 50.7813,
+    "y": -36.7578,
+    "description": "Mushroom lady."
+  },
+  {
+    "name": "Entertainment District Mini-Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_kingoyster_popup.png",
+    "x": 87.9123,
+    "y": -49.4419,
+    "image": "assets/icons/ico_miniboss.png",
+    "description": "King Oyster mushroom."
+  },
+  {
+    "name": "Submarine Mini-Boss",
+    "type": "boss-room",
+    "popupImage": "assets/popup/boss_sub_popup.png",
+    "x": 66.6094,
+    "y": -65.4688,
+    "image": "assets/icons/ico_miniboss.png",
+    "description": "Basement-dweller."
+  },
+  {
+    "name": "Hospitek Mail Chute",
     "type": "mail-chute",
-    "x": 1650,
-    "y": 1420,
+    "x": 93.9531,
+    "y": -23.3906,
     "description": "Send excess loot directly to your central storage."
   },
   {
-    "name": "Med-Bay Station B",
-    "type": "medical-dispenser",
-    "x": 2100,
-    "y": 1950,
-    "description": "Restores full health and clears radiation status."
+    "name": "Temple Mail Chute",
+    "type": "mail-chute",
+    "x": 117.4609,
+    "y": -25.4219,
+    "description": "Send excess loot directly to your central storage."
   },
   {
-    "name": "Archivist Vane",
+    "name": "Maintenance Mail Chute",
+    "type": "mail-chute",
+    "x": 34.0469,
+    "y": -12.9844,
+    "description": "Send excess loot directly to your central storage."
+  },
+  {
+    "name": "Entertainment Mail Chute",
+    "type": "mail-chute",
+    "x": 32.7891,
+    "y": -49.7344,
+    "description": "Send excess loot directly to your central storage."
+  },
+  {
+    "name": "BCS Mail Chute",
+    "type": "mail-chute",
+    "x": 65.0469,
+    "y": -17.1875,
+    "description": "Send excess loot directly to your central storage."
+  },
+  {
+    "name": "Waste Mail Chute",
+    "type": "mail-chute",
+    "x": 150.8438,
+    "y": -41.4922,
+    "description": "Send excess loot directly to your central storage."
+  },
+  {
+    "name": "Dock Mail Chute",
+    "type": "mail-chute",
+    "x": 61.7344,
+    "y": -54.6641,
+    "description": "Send excess loot directly to your central storage."
+  },
+  {
+    "name": "Mil-Sec West Mail Chute",
+    "type": "mail-chute",
+    "x": 32.0703,
+    "y": -67.1875,
+    "description": "Send excess loot directly to your central storage."
+  },
+  {
+    "name": "Mil-Sec East Mail Chute",
+    "type": "mail-chute",
+    "x": 57.3281,
+    "y": -81.9531,
+    "description": "Send excess loot directly to your central storage."
+  },
+  {
+    "name": "Mil-Sec East Fabrickatory Mail Chute",
+    "type": "mail-chute",
+    "x": 35.2578,
+    "y": -77.3359,
+    "description": "Send excess loot directly to your central storage."
+  },
+  {
+    "name": "Flesh Cave Mail Chute",
+    "type": "mail-chute",
+    "x": 102.9219,
+    "y": -64.7813,
+    "description": "Send excess loot directly to your central storage."
+  },
+  {
+    "name": "Bunker West Mail Chute",
+    "type": "mail-chute",
+    "x": 63.1484,
+    "y": -90.4141,
+    "description": "Send excess loot directly to your central storage."
+  },
+  {
+    "name": "Medical Dispenser",
+    "type": "medical-dispenser",
+    "x": 92.5781,
+    "y": -21.5234,
+    "description": "Used to print certain quest items."
+  },
+  {
+    "name": "Medical Dispenser",
+    "type": "medical-dispenser",
+    "x": 28.8984,
+    "y": -65.5156,
+    "description": "Used to print certain quest items."
+  },
+  {
+    "name": "Maintenance Exit",
+    "type": "maintenance-exit",
+    "x": 24.3438,
+    "y": -18.8828,
+    "description": "Extract from here with a MH-02 access card."
+  },
+  {
+    "name": "Maintenance Exit",
+    "type": "maintenance-exit",
+    "x": 71.9688,
+    "y": -9.7656,
+    "description": "Extract from here with a MH-02 access card."
+  },
+  {
+    "name": "Maintenance Exit",
+    "type": "maintenance-exit",
+    "x": 76.5938,
+    "y": -97.1563,
+    "description": "Extract from here with a MH-02 access card."
+  },
+  {
+    "name": "Maintenance Exit",
+    "type": "maintenance-exit",
+    "x": 80.4252,
+    "y": -60.8594,
+    "description": "Extract from here with a MH-02 access card."
+  },
+  {
+    "name": "Fleshy Exit",
+    "type": "flesh-exit",
+    "x": 39.2422,
+    "y": -16.9606,
+    "description": "Chance to extract, or a chance to be dropped into the flesh cave."
+  },
+  {
+    "name": "Fleshy Exit",
+    "type": "flesh-exit",
+    "x": 140.5781,
+    "y": -40.4453,
+    "description": "Chance to extract, or a chance to be dropped into the flesh cave."
+  },
+  {
+    "name": "Fleshy Exit",
+    "type": "flesh-exit",
+    "x": 63.2969,
+    "y": -54.6484,
+    "description": "Chance to extract, or a chance to be dropped into the flesh cave."
+  },
+  {
+    "name": "Kio",
     "type": "npc",
-    "x": 2850,
-    "y": 950,
-    "description": "Trades rare blueprints for encrypted data pads."
+    "x": 59.6875,
+    "y": -25.1094,
+    "description": "Questgiver NPC. She needs a little bit of help!",
+    "image": "assets/icons/npc_kio.png"
+  },
+  {
+    "name": "Hermes",
+    "type": "npc",
+    "x": 27.2344,
+    "y": -40.7969,
+    "description": "Questgiver NPC. Sentient dog.",
+    "image": "assets/icons/npc_hermes.png"
+  },
+  {
+    "name": "Hermes Second Location",
+    "type": "npc",
+    "x": 124.9531,
+    "y": -8.4219,
+    "description": "Hermes will relocate here once you've completed his questline.",
+    "image": "assets/icons/npc_hermes.png"
+  },
+  {
+    "name": "Shasta",
+    "type": "npc",
+    "x": 52.4531,
+    "y": -59.4297,
+    "description": "Questgiver NPC. Unhealthy obsession with horse girls.",
+    "image": "assets/icons/npc_shasta.png"
+  },
+  {
+    "name": "Cayd",
+    "type": "npc",
+    "x": 85.4453,
+    "y": -36.2813,
+    "description": "Questgiver NPC. Anarchist hacker guy.",
+    "image": "assets/icons/npc_cayd.png"
+  },
+  {
+    "name": "Myst",
+    "type": "npc",
+    "x": 51.5156,
+    "y": -68.9844,
+    "description": "Questgiver NPC. You, but shadier.",
+    "image": "assets/icons/npc_myst.png"
+  },
+  {
+    "name": "Slime",
+    "type": "npc",
+    "x": 118.3359,
+    "y": -8.4375,
+    "description": "Recycles things for you and looks cute while doing it.",
+    "image": "assets/icons/npc_slime.png"
+  },
+  {
+    "name": "Desmond",
+    "type": "npc",
+    "x": 101.0391,
+    "y": -64.8828,
+    "description": "Questgiver NPC. Chummy with Mother Nature.",
+    "image": "assets/icons/npc_doc.png"
   },
   {
     "name": "Reactor Core Teleporter",
