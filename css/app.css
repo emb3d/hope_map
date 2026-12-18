@@ -60,8 +60,8 @@
   text-transform: uppercase;
   letter-spacing: 0.02em;
   color: #dbdbdb;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
+  margin-bottom: 0px;
+  padding-bottom: 0px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -338,4 +338,72 @@
 .about-panel.collapsed h2,
 .about-panel.collapsed .about-text {
   display: none;
+}
+
+.filter-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.filter-panel-header h2 {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.filter-panel-toggle {
+  display: none; /* Hidden on desktop; shown on mobile below */
+  background: none;
+  border: none;
+  color: #dbdbdb;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+/* Mobile Responsive Adjustments (Phones) */
+@media (max-width: 768px) {
+  /* Hide the minimap and its floating toggle button on phone screens */
+  .minimap-wrapper {
+    display: none !important;
+  }
+
+  /* Show the expand/collapse arrow in the Map Markers header */
+  .filter-panel-toggle {
+    display: inline-block;
+  }
+
+  .filter-panel {
+    top: 12px;
+    right: 12px;
+    padding: 12px 14px;
+    min-width: 185px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+  }
+
+  /* Collapsed state on mobile: shows only "Map Markers ▼" */
+  .filter-panel.mobile-collapsed .filter-panel-header {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .filter-panel.mobile-collapsed .filter-panel-body {
+    display: none;
+  }
+
+  /* Also hide the Minimap Size slider on mobile since the minimap is hidden */
+  #minimap-size-slider,
+  .filter-panel .overlay-control:last-child {
+    display: none;
+  }
 }

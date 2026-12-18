@@ -271,6 +271,47 @@ fetch('data/markers.json')
 
 const filterPanel = document.getElementById('filter-panel');
 
+// Wrap the existing <h2> inside a clickable header bar with a toggle arrow
+const panelTitle = filterPanel.querySelector('h2');
+const headerBar = document.createElement('div');
+headerBar.className = 'filter-panel-header';
+
+const toggleArrow = document.createElement('button');
+toggleArrow.type = 'button';
+toggleArrow.className = 'filter-panel-toggle';
+toggleArrow.setAttribute('aria-label', 'Toggle Map Markers menu');
+toggleArrow.textContent = '▼';
+
+headerBar.appendChild(panelTitle);
+headerBar.appendChild(toggleArrow);
+filterPanel.insertBefore(headerBar, filterPanel.firstChild);
+
+// Create a body wrapper so everything below the header collapses cleanly
+const filterBody = document.createElement('div');
+filterBody.className = 'filter-panel-body';
+filterPanel.appendChild(filterBody);
+
+// Start collapsed on mobile screens (<= 768px)
+const mobileQuery = window.matchMedia('(max-width: 768px)');
+
+function handleMobileBreakpoint(e) {
+  const isMobile = e.matches;
+  filterPanel.classList.toggle('mobile-collapsed', isMobile);
+  toggleArrow.textContent = isMobile ? '▼' : '▲';
+}
+
+// 1. Set the initial state on load
+handleMobileBreakpoint(mobileQuery);
+
+// 2. Automatically retract/expand whenever the screen crosses the 768px threshold
+mobileQuery.addEventListener('change', handleMobileBreakpoint);
+
+// Tapping anywhere on the header bar toggles the panel open/closed
+headerBar.addEventListener('click', () => {
+  const isCollapsed = filterPanel.classList.toggle('mobile-collapsed');
+  toggleArrow.textContent = isCollapsed ? '▼' : '▲';
+});
+
 // Bulk Toggle Row ("Show All" / "Hide All") with state memory
 const bulkControl = document.createElement('div');
 bulkControl.className = 'bulk-filter-control';
@@ -284,7 +325,7 @@ bulkControl.innerHTML = `
     <span>Hide All</span>
   </label>
 `;
-filterPanel.appendChild(bulkControl);
+filterBody.appendChild(bulkControl);
 
 const showAllCheckbox = bulkControl.querySelector('#show-all-checkbox');
 const hideAllCheckbox = bulkControl.querySelector('#hide-all-checkbox');
@@ -388,7 +429,7 @@ Object.entries(markerCategories).forEach(([typeKey, category]) => {
     syncBulkCheckboxes();      // Unchecks Show All / Hide All
   });
 
-  filterPanel.appendChild(label);
+  filterBody.appendChild(label);
 });
 
 syncBulkCheckboxes();
@@ -409,7 +450,7 @@ scaleControl.innerHTML = `
     value="60"
   />
 `;
-filterPanel.appendChild(scaleControl);
+filterBody.appendChild(scaleControl);
 
 const overlayControl = document.createElement('div');
 overlayControl.className = 'overlay-control';
@@ -427,7 +468,7 @@ overlayControl.innerHTML = `
     value="60"
   />
 `;
-filterPanel.appendChild(overlayControl);
+filterBody.appendChild(overlayControl);
 
 const miniMapSizeControl = document.createElement('div');
 miniMapSizeControl.className = 'overlay-control'; // Reuses your existing panel slider styles
@@ -445,7 +486,7 @@ miniMapSizeControl.innerHTML = `
     value="1"
   />
 `;
-filterPanel.appendChild(miniMapSizeControl);
+filterBody.appendChild(miniMapSizeControl);
 
 // Helper: forces the internal minimap to match the exact container size and re-fit bounds
 function syncMiniMapBounds() {
